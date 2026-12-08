@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トレーディア新聞 第241期 夕刊</title>
+<style>
+/* トレーディア新聞 ── 横書きの紙面 */
+
+:root {
+  --paper: #f4ecd8;
+  --paper-ad: #fffdf7;
+  --ink: #2b2b2b;
+  --ink-soft: #555;
+  --accent: #8c2d19;
+  --rule: #2b2b2b;
+  --rule-soft: #b9ad92;
+  --mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS PMincho", serif;
+  --gothic: "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 12px;
+  background: #5a5248;
+  color: var(--ink);
+  font-family: var(--mincho);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.paper {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 28px 28px;
+  background: var(--paper);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, .45);
+}
+
+img { max-width: 100%; display: block; }
+img.fitmap {
+  max-height: 760px;
+  width: auto;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+img.fitmap.mainmap { max-height: 620px; }
+img.fitmap.seamap { max-height: 620px; }
+img.fitmap.battle { width: 100%; max-width: 100%; height: auto; max-height: none; }
+img.fitmap.battle.compact {
+  width: auto;
+  max-width: min(100%, 960px);
+  max-height: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.mill {
+  display: grid;
+  grid-template-columns: 1.1fr auto 1fr auto 1.3fr;
+  gap: 8px 10px;
+  align-items: center;
+  margin: 4px 0 14px;
+}
+.mill .step {
+  border: 1px solid var(--rule);
+  padding: 8px 10px;
+  text-align: center;
+  background: var(--paper);
+}
+.mill .step b { display: block; font-size: 15px; }
+.mill .arr { text-align: center; font-weight: 800; font-size: 18px; }
+.wx-board.cols2 { grid-template-columns: 1fr 1fr; }
+.wx-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+.wx-card {
+  border: 1px solid var(--rule-soft);
+  border-radius: 8px;
+  background: var(--paper-ad);
+  text-align: left;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.wx-card svg { width: 22px; height: 22px; margin: 0; display: block; flex: none; }
+.wx-card .wx-name {
+  font-family: var(--gothic);
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0;
+  margin: 0;
+  text-indent: 0;
+  line-height: 1.2;
+}
+.wx-card .wx-state {
+  font-family: var(--gothic);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  margin: 0;
+  text-indent: 0;
+  line-height: 1.2;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin: 10px 0; }
+p { margin: 0 0 .55em; text-align: justify; text-indent: 1em; }
+p.noindent, .lead, figcaption, .brief p, .byline, .ad p, .toc li, .schedule li { text-indent: 0; }
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+  border-top: 4px solid var(--rule);
+  border-bottom: 4px solid var(--rule);
+  padding: 8px 0 10px;
+  position: relative;
+}
+.masthead::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 2px;
+  border-bottom: 1px solid var(--rule);
+}
+.masthead .title {
+  font-weight: 900;
+  font-size: 56px;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-align: center;
+}
+.masthead .title br.narrow { display: none; }
+.masthead .title small {
+  display: block;
+  font-family: var(--gothic);
+  font-size: 12px;
+  letter-spacing: .5em;
+  margin-top: 6px;
+  font-weight: 600;
+}
+.masthead .issue, .masthead .date {
+  font-family: var(--gothic);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.masthead .date { text-align: right; }
+.masthead .edition {
+  display: inline-block;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 10px;
+  margin-bottom: 3px;
+  letter-spacing: .2em;
+}
+
+.ticker {
+  font-family: var(--gothic);
+  font-size: 12.5px;
+  border-bottom: 2px solid var(--rule);
+  padding: 4px 0;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.ticker b { color: var(--accent); margin-right: 1em; }
+.ticker > span + span::before { content: "／"; color: var(--rule-soft); margin: 0 .7em; }
+
+.page { margin-bottom: 8px; padding: 12px 0 14px; }
+.page + .page { border-top: 3px double var(--rule); }
+
+.page-name, .sheet-top {
+  font-family: var(--gothic);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .28em;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-name .tag, .sheet-top .tag {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2px 10px;
+  letter-spacing: .2em;
+}
+.page-name .pageno, .sheet-top .pageno {
+  margin-left: auto;
+  letter-spacing: .05em;
+  color: var(--ink-soft);
+}
+
+.grid, .sheet-body {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px 18px;
+  align-items: start;
+}
+.grid > *, .sheet-body > * { grid-column: span 12; min-width: 0; }
+.span-3, .cell.span-3 { grid-column: span 3 !important; }
+.span-4, .cell.span-4 { grid-column: span 4 !important; }
+.span-5, .cell.span-5 { grid-column: span 5 !important; }
+.span-6, .cell.span-6 { grid-column: span 6 !important; }
+.span-7, .cell.span-7 { grid-column: span 7 !important; }
+.span-8, .cell.span-8 { grid-column: span 8 !important; }
+.span-12, .cell.span-12 { grid-column: 1 / -1 !important; }
+
+/* 旧縦書き用のクラスも横書きとして扱う */
+.sheet { background: transparent; border: 0; height: auto; overflow: visible; box-shadow: none; display: block; }
+.sheet-body { direction: ltr; }
+.sheet-body.front,
+.sheet-body.cols-2,
+.sheet-body.cols-3,
+.sheet-body.cols-3-rail {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px 18px;
+  height: auto;
+}
+.sheet-body.front > .rail { grid-column: span 4; }
+.sheet-body.front > .story { grid-column: span 8; }
+.sheet-body.front > .head-band { grid-column: span 12; }
+.sheet-body.cols-2 > * { grid-column: span 6; }
+.sheet-body.cols-3 > * { grid-column: span 4; }
+.sheet-body.cols-3-rail > *:nth-child(1) { grid-column: span 5; }
+.sheet-body.cols-3-rail > *:nth-child(2) { grid-column: span 4; }
+.sheet-body.cols-3-rail > *:nth-child(3) { grid-column: span 3; }
+
+.cell { border: 0; padding: 0; overflow: visible; display: block; }
+.cell.stack { display: block; }
+.cell.fig { display: block; }
+.split-v { display: block; }
+.split-v > * + * { border-top: 1px solid var(--rule-soft); margin-top: 10px; padding-top: 10px; }
+
+.ruled-left { border-left: 1px solid var(--rule); padding-left: 16px; }
+.ruled-right { border-right: 1px solid var(--rule); padding-right: 16px; }
+
+.cols-2, .v .cols-2 { columns: 2; column-gap: 18px; column-rule: 1px solid var(--rule-soft); }
+.cols-3 { columns: 3; column-gap: 16px; column-rule: 1px solid var(--rule-soft); }
+
+.kicker, .v-kicker {
+  writing-mode: horizontal-tb;
+  font-family: var(--gothic);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: .1em;
+  margin: 0 0 2px;
+}
+
+.headline, .v-headline, .v-title, .head-band .v-headline {
+  writing-mode: horizontal-tb;
+  font-family: var(--gothic);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+  letter-spacing: .02em;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.headline.xl, .front .v-headline { font-size: 36px; }
+@media (max-width: 680px) {
+  .front h1.v-headline {
+    font-size: clamp(18px, 5.1vw, 34px);
+    white-space: nowrap;
+  }
+}
+.headline.lg { font-size: 24px; }
+.v-title { font-size: 22px; font-weight: 800; }
+@media (max-width: 900px) {
+  h2.v-headline.two-line { font-size: 21px; }
+}
+
+.subhead, .v-sub {
+  writing-mode: horizontal-tb;
+  font-family: var(--gothic);
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  height: auto;
+  overflow: visible;
+}
+
+.v, .head-band {
+  writing-mode: horizontal-tb;
+  height: auto;
+  overflow: visible;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  display: block;
+}
+.head-band { margin-bottom: 8px; }
+
+article h2, .yoko h2 {
+  font-family: var(--gothic);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+article h3, .v h3 {
+  font-family: var(--gothic);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: .85em 0 .3em;
+  padding-left: 8px;
+  border-left: 3px solid var(--ink);
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+.v h2.story-heading {
+  writing-mode: horizontal-tb;
+  font-family: var(--gothic);
+  font-size: 19px;
+  line-height: 1.32;
+  font-weight: 900;
+  letter-spacing: .01em;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin: 1.25em 0 .48em;
+  padding: .36em 0 .25em;
+  break-after: avoid;
+}
+.front .v h2.story-heading { font-size: 21px; }
+.v h2.story-heading + p,
+.v h3 + p { break-before: avoid; }
+.lead { font-weight: 700; font-size: 15px; }
+.lead .dateline, .dateline { font-family: var(--gothic); font-weight: 800; }
+
+figure, .photo {
+  writing-mode: horizontal-tb;
+  margin: 0 0 10px;
+  max-height: none;
+}
+.photo img, figure img {
+  border: 1px solid var(--rule);
+  width: 100%;
+  max-height: none;
+  object-fit: initial;
+}
+.photo img.fitphoto {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+.photo img.fitmap.mainmap,
+.photo img.fitmap.seamap,
+figure img.fitmap.mainmap,
+figure img.fitmap.seamap {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+figcaption {
+  font-family: var(--gothic);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+figcaption::before { content: "▲"; margin-right: .15em; }
+figure.float-right { float: right; display: table; width: auto; max-width: 42%; margin: 0 0 8px 12px; }
+figure.float-left { float: left; display: table; width: auto; max-width: 42%; margin: 0 12px 8px 0; }
+figure.float-left figcaption,
+figure.float-right figcaption { display: table-caption; caption-side: bottom; }
+.v h2, .v h3 { clear: both; }
+
+.box {
+  writing-mode: horizontal-tb;
+  border: 1px solid var(--ink);
+  padding: 10px 12px;
+  background: rgba(255,255,255,.25);
+  margin-bottom: 10px;
+  width: auto;
+  display: block;
+}
+.column-title {
+  font-family: var(--gothic);
+  font-weight: 800;
+  font-size: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  display: inline-block;
+  padding: 1px 8px;
+  margin-bottom: 5px;
+  letter-spacing: .12em;
+}
+.byline {
+  font-family: var(--gothic);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.byline b { color: var(--ink); }
+.poem {
+  writing-mode: horizontal-tb;
+  white-space: pre-line;
+  text-indent: 0;
+  line-height: 2;
+  font-size: 14.5px;
+  height: auto;
+  overflow: visible;
+  text-align: left;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--gothic);
+  font-size: 12.5px;
+  margin: 4px 0 10px;
+  display: table;
+}
+table.data caption { text-align: left; font-weight: 700; margin-bottom: 3px; }
+table.data th, table.data td { padding: 3px 6px; border-bottom: 1px solid var(--rule-soft); }
+table.data thead th {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
+  background: rgba(0,0,0,.04);
+}
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr.hl td { background: rgba(140,45,25,.08); font-weight: 700; }
+
+.toc, .schedule {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--gothic);
+  font-size: 12.5px;
+  width: auto;
+  display: block;
+}
+.toc li, .schedule li {
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--rule-soft);
+  display: flex;
+  gap: 8px;
+}
+.toc .when, .schedule .when { font-weight: 700; min-width: 4.5em; }
+
+.brief .item { margin-bottom: 6px; }
+.brief .item b { font-family: var(--gothic); }
+.brief .item b::before { content: "◆"; color: var(--accent); margin-right: .15em; }
+
+.ad-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 2px solid var(--rule);
+  writing-mode: horizontal-tb;
+  direction: ltr;
+  height: auto;
+  overflow: visible;
+}
+.ad {
+  border: 2px solid var(--ink);
+  background: var(--paper-ad);
+  padding: 8px;
+  font-family: var(--gothic);
+  position: relative;
+  min-height: 110px;
+  line-height: 1.45;
+}
+.ad .ad-label {
+  position: absolute;
+  top: -1px;
+  right: 6px;
+  font-size: 9px;
+  letter-spacing: .2em;
+  background: var(--paper-ad);
+  padding: 0 4px;
+  color: var(--ink-soft);
+}
+.ad h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: .05em;
+}
+.ad p { margin: 0; font-size: 11.5px; text-align: center; }
+.ad img { display: block; border: 0; margin: 0 auto 4px; max-height: 84px; max-width: 100%; width: auto; }
+.ad.wide { grid-column: span 2; }
+.ad.banner { grid-column: span 4; display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; min-height: 168px; }
+.ad.half { grid-column: span 2; display: grid; grid-template-columns: 128px 1fr; gap: 10px; align-items: center; min-height: 156px; }
+.ad.banner img, .ad.half img { max-height: 148px; width: 100%; height: 148px; object-fit: cover; margin: 0; }
+.ad.banner h4, .ad.half h4 { text-align: left; font-size: 22px; letter-spacing: .08em; margin: 0 0 2px; }
+.ad.half h4 { font-size: 18px; }
+.ad.banner p, .ad.half p { text-align: left; font-size: 13px; margin: 0 0 4px; }
+.ad .catch { font-weight: 800; font-size: 15px; }
+.ad.accent-border { border-color: var(--accent); }
+.ad .price { font-weight: 800; color: var(--accent); font-size: 12.5px; margin-top: 3px; text-align: center; }
+
+b.mark { color: var(--accent); font-weight: 800; }
+b.sea { color: #1f5f7a; font-weight: 800; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.facts .fact {
+  background: #fffdf7;
+  border-top: 4px solid var(--accent);
+  padding: 8px 6px 6px;
+  text-align: center;
+}
+.facts .fact.sea { border-top-color: #1f5f7a; }
+.facts .fact .n {
+  font-family: var(--gothic);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--accent);
+}
+.facts .fact.sea .n { color: #1f5f7a; }
+.facts .fact .k {
+  font-family: var(--gothic);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .04em;
+  margin-bottom: 2px;
+}
+.facts .fact .l {
+  font-family: var(--gothic);
+  font-size: 11.5px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.fact-head {
+  font-family: var(--gothic);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .14em;
+  margin: 0 0 6px;
+  text-indent: 0;
+  color: var(--accent);
+}
+.scale { margin: 2px 0 10px; }
+.scale-row {
+  display: grid;
+  grid-template-columns: 5.2em 1fr 2.4em;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--gothic);
+  font-size: 12px;
+  margin: 3px 0;
+}
+.scale-bar { display: block; height: 12px; background: var(--accent); }
+.scale-bar.s0 { width: 8%; background: var(--rule-soft); }
+.scale-bar.s1 { width: 18%; }
+.scale-bar.s3 { width: 36%; }
+.scale-bar.s5 { width: 54%; }
+.scale-bar.s7 { width: 72%; }
+.scale-bar.s10 { width: 100%; background: #1f5f7a; }
+
+.colophon {
+  border-top: 4px solid var(--rule);
+  margin-top: 8px;
+  padding-top: 8px;
+  font-family: var(--gothic);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none;
+}
+.colophon a { color: inherit; }
+
+.archive {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--gothic);
+}
+.archive li {
+  border-bottom: 1px solid var(--rule-soft);
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 12px;
+}
+.archive a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.archive a:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .paper { padding: 16px; }
+  .masthead { grid-template-columns: 1fr; text-align: center; }
+  .masthead .date { text-align: center; }
+  .masthead .title { font-size: 40px; }
+  .grid > *, .sheet-body > *,
+  .sheet-body.front > *,
+  .sheet-body.cols-2 > *,
+  .sheet-body.cols-3 > *,
+  .sheet-body.cols-3-rail > *,
+  .sheet-body > .cell,
+  .grid > .cell { grid-column: 1 / -1 !important; }
+  .ruled-left, .ruled-right { border: 0; padding: 0; }
+  .cols-2, .cols-3 { columns: 1; }
+  .ad-row { grid-template-columns: 1fr 1fr; }
+  .ad.banner, .ad.half { grid-column: span 2; grid-template-columns: 120px 1fr; }
+  .ad.banner img, .ad.half img { height: 110px; max-height: 110px; }
+  figure.float-left, figure.float-right { float: none; width: 100%; margin: 0 0 10px; }
+  .facts { grid-template-columns: 1fr; }
+  .mill { grid-template-columns: 1fr; }
+  .mill .arr { transform: rotate(90deg); }
+}
+@media (max-width: 420px) {
+  .masthead .title br.narrow { display: block; }
+}
+@media (max-width: 560px) {
+  .ad-row { grid-template-columns: minmax(0, 1fr); }
+  .ad.wide, .ad.banner, .ad.half { grid-column: 1 / -1; }
+  .ad.banner, .ad.half { grid-template-columns: 1fr; }
+  .ad.banner img, .ad.half img { height: 180px; max-height: 180px; }
+  .ticker { font-size: 12px; }
+  table.data { font-size: 12px; }
+}
+@page { size: A3 portrait; margin: 14mm; }
+@media print {
+  body { background: none; padding: 0; }
+  .paper { box-shadow: none; max-width: none; padding: 0; }
+  .page { break-before: page; margin: 0; padding: 8mm 0 0; border: 0; }
+  .page:first-of-type { break-before: auto; padding-top: 0; }
+  .page + .page { border: 0; }
+  h1, h2, h3, .v-headline, .v-sub { break-after: avoid; }
+  figure, .ad, .box, table, .wx-board, .ad-row { break-inside: avoid; }
+  img { break-inside: avoid; }
+  img.fitmap.battle { max-height: 168mm; width: auto; max-width: 100%; }
+  img.fitmap.battle.compact { max-height: 148mm; max-width: min(100%, 960px); }
+  img.fitmap.mainmap { max-height: 85mm; }
+  img.fitmap.seamap { max-height: 85mm; }
+  .photo img.fitphoto,
+  figure.cap-photo img { max-height: 48mm; width: auto; object-fit: contain; }
+  .page:nth-of-type(5) .photo img.fitphoto { max-height: 36mm; }
+  .boarding-flow { break-inside: avoid; }
+
+  /* 第155期夕刊: 各面をA3一枚に収める印刷専用調整 */
+  #issue-155 { font-size: 12px; line-height: 1.36; }
+  #issue-155 p { margin-bottom: .28em; }
+  #issue-155 .page { padding-top: 3mm; }
+  #issue-155 .page:first-of-type { padding-top: 0; }
+  #issue-155 .sheet-top { margin-bottom: 5px; }
+  #issue-155 .sheet-body,
+  #issue-155 .sheet-body.front { gap: 5px 12px; }
+  #issue-155 .v-headline,
+  #issue-155 .headline,
+  #issue-155 .v-title,
+  #issue-155 .head-band .v-headline { font-size: 22px; line-height: 1.15; margin-bottom: 3px; }
+  #issue-155 .front .v-headline { font-size: 29px; }
+  #issue-155 .v-sub,
+  #issue-155 .subhead { font-size: 12.5px; line-height: 1.22; margin-bottom: 4px; padding-bottom: 3px; }
+  #issue-155 .lead { font-size: 12px; }
+  #issue-155 .v h2.story-heading { font-size: 16px; margin-top: .7em; }
+  #issue-155 .v h3 { font-size: 12px; margin-top: .4em; }
+  #issue-155 figure,
+  #issue-155 .photo { margin-bottom: 4px; }
+  #issue-155 img.fitmap { max-height: 65mm; }
+  #issue-155 img.fitmap.battle.compact { max-height: 78mm; }
+  #issue-155 img.fitmap.mainmap,
+  #issue-155 img.fitmap.seamap { max-height: 55mm; }
+  #issue-155 .photo img.fitphoto { max-height: 34mm; }
+  #issue-155 figcaption { font-size: 9px; line-height: 1.18; }
+  #issue-155 .box { padding: 4px 6px; margin-bottom: 4px; }
+  #issue-155 .column-title { font-size: 10px; margin-bottom: 3px; }
+  #issue-155 table.data { font-size: 10px; margin-bottom: 4px; }
+  #issue-155 table.data th,
+  #issue-155 table.data td { padding: 1px 3px; }
+  #issue-155 .toc { font-size: 10px; }
+  #issue-155 .toc li { padding: 1px 0; }
+  #issue-155 .ad-row { margin-top: 5px; padding-top: 4px; }
+  #issue-155 .ad.banner { min-height: 76px; grid-template-columns: 110px 1fr; padding: 5px; }
+  #issue-155 .ad.banner img { height: 64px; max-height: 64px; }
+  #issue-155 .ad.banner h4 { font-size: 15px; }
+  #issue-155 .ad.banner p { font-size: 9px; margin-bottom: 1px; }
+  #issue-155 .boarding-flow { gap: 4px; }
+  #issue-155 .boarding-flow .boarding-step { padding: 3px 4px; }
+  #issue-155 .boarding-flow .boarding-step b { font-size: 10px; margin-bottom: 1px; }
+  #issue-155 .boarding-flow .boarding-step span { font-size: 8px; }
+  #issue-155 .colophon { margin-top: 3px; padding-top: 3px; font-size: 9px; }
+
+  /* 第156期朝刊: 各面をA3一枚に収める印刷専用調整（155と同型） */
+  #issue-156 { font-size: 12px; line-height: 1.36; }
+  #issue-156 p { margin-bottom: .28em; }
+  #issue-156 .page { padding-top: 3mm; }
+  #issue-156 .page:first-of-type { padding-top: 0; }
+  #issue-156 .sheet-top { margin-bottom: 5px; }
+  #issue-156 .sheet-body,
+  #issue-156 .sheet-body.front { gap: 5px 12px; }
+  #issue-156 .v-headline,
+  #issue-156 .headline,
+  #issue-156 .v-title,
+  #issue-156 .head-band .v-headline { font-size: 22px; line-height: 1.15; margin-bottom: 3px; }
+  #issue-156 .front .v-headline { font-size: 29px; }
+  #issue-156 .v-sub,
+  #issue-156 .subhead { font-size: 12.5px; line-height: 1.22; margin-bottom: 4px; padding-bottom: 3px; }
+  #issue-156 .lead { font-size: 12px; }
+  #issue-156 .v h2.story-heading { font-size: 16px; margin-top: .7em; }
+  #issue-156 .v h3 { font-size: 12px; margin-top: .4em; }
+  #issue-156 figure,
+  #issue-156 .photo { margin-bottom: 4px; }
+  #issue-156 img.fitmap { max-height: 65mm; }
+  #issue-156 img.fitmap.battle { max-height: 92mm; }
+  #issue-156 img.fitmap.battle.compact { max-height: 78mm; }
+  #issue-156 img.fitmap.mainmap,
+  #issue-156 img.fitmap.seamap { max-height: 55mm; }
+  #issue-156 .photo img.fitphoto { max-height: 34mm; }
+  #issue-156 figcaption { font-size: 9px; line-height: 1.18; }
+  #issue-156 .box { padding: 4px 6px; margin-bottom: 4px; }
+  #issue-156 .column-title { font-size: 10px; margin-bottom: 3px; }
+  #issue-156 table.data { font-size: 10px; margin-bottom: 4px; }
+  #issue-156 table.data th,
+  #issue-156 table.data td { padding: 1px 3px; }
+  #issue-156 .toc { font-size: 10px; }
+  #issue-156 .toc li { padding: 1px 0; }
+  #issue-156 .ad-row { margin-top: 5px; padding-top: 4px; }
+  #issue-156 .ad.banner { min-height: 76px; grid-template-columns: 110px 1fr; padding: 5px; }
+  #issue-156 .ad.banner img { height: 64px; max-height: 64px; }
+  #issue-156 .ad.banner h4 { font-size: 15px; }
+  #issue-156 .ad.banner p { font-size: 9px; margin-bottom: 1px; }
+  #issue-156 .boarding-flow { gap: 4px; }
+  #issue-156 .boarding-flow .boarding-step { padding: 3px 4px; }
+  #issue-156 .boarding-flow .boarding-step b { font-size: 10px; margin-bottom: 1px; }
+  #issue-156 .boarding-flow .boarding-step span { font-size: 8px; }
+  #issue-156 .colophon { margin-top: 3px; padding-top: 3px; font-size: 9px; }
+  /* 156 1面(front)は情報量が多いので、戦況図と表をさらに詰めて一枚に収める */
+  #issue-156 .front .v-headline { font-size: 26px; }
+  #issue-156 .front img.fitmap.battle { max-height: 74mm; }
+  #issue-156 .front .rail table.data,
+  #issue-156 .sheet-body.front table.data { font-size: 9px; margin-bottom: 3px; }
+  #issue-156 .sheet-body.front .box { padding: 3px 6px; margin-bottom: 3px; }
+  #issue-156 .sheet-body.front .toc { font-size: 9px; }
+  #issue-156 .sheet-body.front .ad-row { margin-top: 3px; padding-top: 3px; }
+
+  /* 第157期夕刊: 各面をA3一枚に収める印刷専用調整（156と同型） */
+  #issue-157 { font-size: 12px; line-height: 1.36; }
+  #issue-157 p { margin-bottom: .28em; }
+  #issue-157 .page { padding-top: 3mm; }
+  #issue-157 .page:first-of-type { padding-top: 0; }
+  #issue-157 .sheet-top { margin-bottom: 5px; }
+  #issue-157 .sheet-body,
+  #issue-157 .sheet-body.front { gap: 5px 12px; }
+  #issue-157 .v-headline,
+  #issue-157 .headline,
+  #issue-157 .v-title,
+  #issue-157 .head-band .v-headline { font-size: 22px; line-height: 1.15; margin-bottom: 3px; }
+  #issue-157 .front .v-headline { font-size: 26px; }
+  #issue-157 .v-sub,
+  #issue-157 .subhead { font-size: 12.5px; line-height: 1.22; margin-bottom: 4px; padding-bottom: 3px; }
+  #issue-157 .lead { font-size: 12px; }
+  #issue-157 .v h2.story-heading { font-size: 16px; margin-top: .7em; }
+  #issue-157 .v h3 { font-size: 12px; margin-top: .4em; }
+  #issue-157 figure,
+  #issue-157 .photo { margin-bottom: 4px; }
+  #issue-157 img.fitmap { max-height: 65mm; }
+  #issue-157 img.fitmap.battle { max-height: 92mm; }
+  #issue-157 img.fitmap.battle.compact { max-height: 78mm; }
+  #issue-157 img.fitmap.mainmap,
+  #issue-157 img.fitmap.seamap { max-height: 55mm; }
+  #issue-157 figcaption { font-size: 9px; line-height: 1.18; }
+  #issue-157 .box { padding: 4px 6px; margin-bottom: 4px; }
+  #issue-157 .column-title { font-size: 10px; margin-bottom: 3px; }
+  #issue-157 table.data { font-size: 10px; margin-bottom: 4px; }
+  #issue-157 table.data th,
+  #issue-157 table.data td { padding: 1px 3px; }
+  #issue-157 .toc { font-size: 10px; }
+  #issue-157 .toc li { padding: 1px 0; }
+  #issue-157 .ad-row { margin-top: 5px; padding-top: 4px; }
+  #issue-157 .ad.banner { min-height: 76px; grid-template-columns: 110px 1fr; padding: 5px; }
+  #issue-157 .ad.banner img { height: 64px; max-height: 64px; }
+  #issue-157 .ad.banner h4 { font-size: 15px; }
+  #issue-157 .ad.banner p { font-size: 9px; margin-bottom: 1px; }
+  #issue-157 .boarding-flow { gap: 4px; }
+  #issue-157 .boarding-flow .boarding-step { padding: 3px 4px; }
+  #issue-157 .boarding-flow .boarding-step b { font-size: 10px; margin-bottom: 1px; }
+  #issue-157 .boarding-flow .boarding-step span { font-size: 8px; }
+  #issue-157 .colophon { margin-top: 3px; padding-top: 3px; font-size: 9px; }
+  #issue-157 .front img.fitmap.battle { max-height: 74mm; }
+  #issue-157 .sheet-body.front table.data { font-size: 9px; margin-bottom: 3px; }
+  #issue-157 .sheet-body.front .box { padding: 3px 6px; margin-bottom: 3px; }
+  #issue-157 .sheet-body.front .toc { font-size: 9px; }
+  #issue-157 .sheet-body.front .ad-row { margin-top: 3px; padding-top: 3px; }
+
+  /* 第158期朝刊: 各面をA3一枚に収める印刷専用調整（157と同型） */
+  #issue-158 { font-size: 12px; line-height: 1.36; }
+  #issue-158 p { margin-bottom: .28em; }
+  #issue-158 .page { padding-top: 3mm; }
+  #issue-158 .page:first-of-type { padding-top: 0; }
+  #issue-158 .sheet-top { margin-bottom: 5px; }
+  #issue-158 .sheet-body,
+  #issue-158 .sheet-body.front { gap: 5px 12px; }
+  #issue-158 .v-headline,
+  #issue-158 .headline,
+  #issue-158 .v-title,
+  #issue-158 .head-band .v-headline { font-size: 22px; line-height: 1.15; margin-bottom: 3px; }
+  #issue-158 .front .v-headline { font-size: 26px; }
+  #issue-158 .v-sub,
+  #issue-158 .subhead { font-size: 12.5px; line-height: 1.22; margin-bottom: 4px; padding-bottom: 3px; }
+  #issue-158 .lead { font-size: 12px; }
+  #issue-158 .v h2.story-heading { font-size: 16px; margin-top: .7em; }
+  #issue-158 .v h3 { font-size: 12px; margin-top: .4em; }
+  #issue-158 figure,
+  #issue-158 .photo { margin-bottom: 4px; }
+  #issue-158 img.fitmap { max-height: 65mm; }
+  #issue-158 img.fitmap.battle { max-height: 92mm; }
+  #issue-158 img.fitmap.battle.compact { max-height: 78mm; }
+  #issue-158 img.fitmap.mainmap,
+  #issue-158 img.fitmap.seamap { max-height: 55mm; }
+  #issue-158 figcaption { font-size: 9px; line-height: 1.18; }
+  #issue-158 .box { padding: 4px 6px; margin-bottom: 4px; }
+  #issue-158 .column-title { font-size: 10px; margin-bottom: 3px; }
+  #issue-158 table.data { font-size: 10px; margin-bottom: 4px; }
+  #issue-158 table.data th,
+  #issue-158 table.data td { padding: 1px 3px; }
+  #issue-158 .toc { font-size: 10px; }
+  #issue-158 .toc li { padding: 1px 0; }
+  #issue-158 .ad-row { margin-top: 5px; padding-top: 4px; }
+  #issue-158 .ad.banner { min-height: 76px; grid-template-columns: 110px 1fr; padding: 5px; }
+  #issue-158 .ad.banner img { height: 64px; max-height: 64px; }
+  #issue-158 .ad.banner h4 { font-size: 15px; }
+  #issue-158 .ad.banner p { font-size: 9px; margin-bottom: 1px; }
+  #issue-158 .boarding-flow { gap: 4px; }
+  #issue-158 .boarding-flow .boarding-step { padding: 3px 4px; }
+  #issue-158 .boarding-flow .boarding-step b { font-size: 10px; margin-bottom: 1px; }
+  #issue-158 .boarding-flow .boarding-step span { font-size: 8px; }
+  #issue-158 .colophon { margin-top: 3px; padding-top: 3px; font-size: 9px; }
+  #issue-158 .front img.fitmap.battle { max-height: 74mm; }
+  #issue-158 .sheet-body.front table.data { font-size: 9px; margin-bottom: 3px; }
+  #issue-158 .sheet-body.front .box { padding: 3px 6px; margin-bottom: 3px; }
+  #issue-158 .sheet-body.front .toc { font-size: 9px; }
+  #issue-158 .sheet-body.front .ad-row { margin-top: 3px; padding-top: 3px; }
+
+  /* 第159期夕刊: 各面をA3一枚に収める印刷専用調整（158と同型） */
+  #issue-159 { font-size: 12px; line-height: 1.36; }
+  #issue-159 p { margin-bottom: .28em; }
+  #issue-159 .page { padding-top: 3mm; }
+  #issue-159 .page:first-of-type { padding-top: 0; }
+  #issue-159 .sheet-top { margin-bottom: 5px; }
+  #issue-159 .sheet-body,
+  #issue-159 .sheet-body.front { gap: 5px 12px; }
+  #issue-159 .v-headline,
+  #issue-159 .headline,
+  #issue-159 .v-title,
+  #issue-159 .head-band .v-headline { font-size: 22px; line-height: 1.15; margin-bottom: 3px; }
+  #issue-159 .front .v-headline { font-size: 26px; }
+  #issue-159 .v-sub,
+  #issue-159 .subhead { font-size: 12.5px; line-height: 1.22; margin-bottom: 4px; padding-bottom: 3px; }
+  #issue-159 .lead { font-size: 12px; }
+  #issue-159 .v h2.story-heading { font-size: 16px; margin-top: .7em; }
+  #issue-159 .v h3 { font-size: 12px; margin-top: .4em; }
+  #issue-159 figure,
+  #issue-159 .photo { margin-bottom: 4px; }
+  #issue-159 img.fitmap { max-height: 65mm; }
+  #issue-159 img.fitmap.battle { max-height: 92mm; }
+  #issue-159 img.fitmap.battle.compact { max-height: 78mm; }
+  #issue-159 img.fitmap.mainmap,
+  #issue-159 img.fitmap.seamap { max-height: 55mm; }
+  #issue-159 figcaption { font-size: 9px; line-height: 1.18; }
+  #issue-159 .box { padding: 4px 6px; margin-bottom: 4px; }
+  #issue-159 .column-title { font-size: 10px; margin-bottom: 3px; }
+  #issue-159 table.data { font-size: 10px; margin-bottom: 4px; }
+  #issue-159 table.data th,
+  #issue-159 table.data td { padding: 1px 3px; }
+  #issue-159 .toc { font-size: 10px; }
+  #issue-159 .toc li { padding: 1px 0; }
+  #issue-159 .ad-row { margin-top: 5px; padding-top: 4px; }
+  #issue-159 .ad.banner { min-height: 76px; grid-template-columns: 110px 1fr; padding: 5px; }
+  #issue-159 .ad.banner img { height: 64px; max-height: 64px; }
+  #issue-159 .ad.banner h4 { font-size: 15px; }
+  #issue-159 .ad.banner p { font-size: 9px; margin-bottom: 1px; }
+  #issue-159 .boarding-flow { gap: 4px; }
+  #issue-159 .boarding-flow .boarding-step { padding: 3px 4px; }
+  #issue-159 .boarding-flow .boarding-step b { font-size: 10px; margin-bottom: 1px; }
+  #issue-159 .boarding-flow .boarding-step span { font-size: 8px; }
+  #issue-159 .colophon { margin-top: 3px; padding-top: 3px; font-size: 9px; }
+  #issue-159 .front img.fitmap.battle { max-height: 74mm; }
+  #issue-159 .sheet-body.front table.data { font-size: 9px; margin-bottom: 3px; }
+  #issue-159 .sheet-body.front .box { padding: 3px 6px; margin-bottom: 3px; }
+  #issue-159 .sheet-body.front .toc { font-size: 9px; }
+  #issue-159 .sheet-body.front .ad-row { margin-top: 3px; padding-top: 3px; }
+}
+
+/* 第128期・入門講座：乗船から上陸までの手順 */
+.boarding-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin: 4px 0 6px;
+  font-family: var(--gothic);
+  line-height: 1.4;
+}
+.boarding-flow .boarding-step {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper-ad);
+  padding: 7px 8px;
+  break-inside: avoid;
+}
+.boarding-flow .boarding-step b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.boarding-flow .boarding-step span {
+  display: block;
+  font-size: 11px;
+}
+@media screen and (max-width: 700px) {
+  .boarding-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+<style>
+#issue-241 .battle {display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+#issue-241 .archive-photo {display:block;width:100%;height:auto}
+#issue-241 nav a {color:inherit}
+#issue-241 .data th,#issue-241 .data td {vertical-align:top}
+</style>
+</head>
+<body id="issue-241">
+<div class="paper">
+<header class="masthead">
+<div class="issue"><span class="edition">夕刊</span><br>第241期<br>トレーディア新聞社<br>定価　無料</div>
+<div class="title">トレーディア<br class="narrow">新聞<small>THE TREDIA SHIMBUN</small></div>
+<div class="date">トレーディア暦5年1月第2週<br>冬季<br>本日16面</div>
+</header>
+<div class="ticker"><span><b>主な記事</b></span><span>シャンドール沖で戦艦沈没</span><span>乗員一万七千三百人</span><span>泰平が白波へ宣戦</span><span>魔帝鈴木、友邦参戦を声明</span><span>胡椒軍港がオリョルッル王国領</span></div>
+
+<section class="page" id="p1">
+<h2 class="page-name"><span class="tag">1面</span>総合</h2>
+<div class="grid"><div class="cell span-8 story">
+<h1>シャンドール沖、戦艦沈没　乗員一万七千三百人</h1>
+<p class="v-sub">なのです主義人民共和国の戦艦　止めは戦艦の砲弾　商船も二万五千人とともに沈む</p>
+<p class="lead noindent">【シャンドール沖】白波王国艦隊の集中砲火がなのです主義人民共和国の戦艦（59,18）を沈めた。乗員一万七千三百人が死亡。港沖ではなのです主義人民共和国の商船も白波駆逐艦の魚雷を受け、二万五千人の乗員とともに沈没した。前期まで艦影を保っていた海域で、今期は主力艦と補給船を同時に失った。白波艦隊にも損傷が出たが、戦列は保たれている。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-bb-sinking.jpg" alt="冬の海で沈む鋼鉄の戦艦"><figcaption>シャンドール沖。なのです主義人民共和国の戦艦が沈み、乗員は一万七千三百人。</figcaption></figure>
+<p>沈没した戦艦は（59,18）で巡洋艦の砲弾を三発、戦艦の砲弾を二発受け、耐久を五から零まで削られた。先行する砲撃で乗員七百人、八百人が三度にわたり失われ、最後の一斉射で艦体が沈んだ。白波の戦艦四隻は（58,20）（60,17）（61,17）（61,19）から（59,17）へ射線を集め、巡洋艦も（60,20）から近海へ撃ち込んだ。命中記録では沈没地点の表示が狙点とずれる。艦隊は互いの位置を読みながら至近の艦を撃つ接近戦となった。</p>
+<p>商船（67,12）は白波駆逐艦（67,14）の魚雷を受け、耐久一から零へ落ちた。先週も耐久一で航行していた船で、乗員二万五千人を失う結果となった。戦艦の護衛が沈んだ直後、港へ物資を運ぶ商船も航路上で捕捉された。海上輸送の損失は、次の期に前線へ送る弾薬や食料の手配にも響く。</p>
+<h2 class="story-heading">胡椒の軍港、オリョルッル王国領に</h2>
+<p>胡椒帝国の軍港（51,30）はオリョルッル王国に占領された。占領前には同国艦の砲撃で損傷一を受け、胡椒自身の対人ミサイルも港へ誤って落ち、多数が負傷した。三つの打撃が重なった港では、設備の修理と住民の救護が急務となる。胡椒の領土は四十六区画から四十五区画へ減ったが、首都は保持した。港の失陥で沿岸輸送の拠点を一つ失い、商船の寄港先も組み直しを迫られる。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-pepper-port.jpg" alt="占領された軍港の門"><figcaption>胡椒の軍港（51,30）。オリョルッル王国の占領下になった。</figcaption></figure>
+<h2 class="story-heading">セルミアに艦砲　死者三百人</h2>
+<p>青海共和国の現代都市セルミア（49,51）には、なのです主義人民共和国の艦砲が命中し、三百人が死亡した。隣の町（51,52）でも五百人が犠牲になり、部隊も全滅した。旧都セルヴァナ（46,50）は平地となり、なのです主義人民共和国領へ移った。首都機能はヴァルセナに残るが、人口と区画を削られた青海は、海岸の防衛線を後退させながら行政と軍の拠点を保たなければならない。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-selmia-shell.jpg" alt="艦砲のあと壊れた街角"><figcaption>セルミア。艦砲で死者三百人。部隊は全滅した。</figcaption></figure>
+</div><aside class="cell span-4"><nav class="box" aria-label="紙面案内"><div class="column-title">紙面案内</div><ul>
+<li><a href="#p2">2面　海戦詳報・シャンドール沖</a></li>
+<li><a href="#p3">3面　海戦詳報・青海沖</a></li>
+<li><a href="#p4">4面　胡椒・黒潮</a></li>
+<li><a href="#p5">5面　宣戦控えと陸上</a></li>
+<li><a href="#p6">6面　魔帝鈴木声明</a></li>
+<li><a href="#p7">7面　火災</a></li>
+<li><a href="#p8">8面　市況</a></li>
+<li><a href="#p9">9面　国特集・藍岬</a></li>
+<li><a href="#p10">10面　文化・狐の冬市</a></li>
+<li><a href="#p11">11面　天気と海流</a></li>
+<li><a href="#p12">12面　入門講座</a></li>
+<li><a href="#p13">13面　進水と艦船</a></li>
+<li><a href="#p14">14面　社会・渡った人</a></li>
+<li><a href="#p15">15面　短信</a></li>
+<li><a href="#p16">16面　編集後記</a></li>
+</ul></nav>
+<div class="box"><div class="column-title">今期の沈没</div>
+<p>戦艦（59,18）。乗員17,300人。商船（67,12）。乗員25,000人。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>石橋の茶</h4><img src="../images/241-夕刊/183-ad-tea.jpg" alt="茶"><p>潮が引く前に、茶を量り売りする。</p><p class="price">一杯</p></div></div>
+</section>
+
+<section class="page" id="p2">
+<h2 class="page-name"><span class="tag">2面</span>海戦詳報　シャンドール沖</h2>
+<h1 class="v-headline">戦艦沈没　白波は新造艦を出す</h1>
+<p class="v-sub">白波の戦艦は耐久三まで削られる　軍港は損傷二</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">【シャンドール沖】開戦以来、白波王国となのです主義人民共和国の艦隊は、港の入口を挟んで砲火を交わしてきた。今期は白波の戦艦四隻が一隻へ射線を集め、なのです主義人民共和国の戦艦一隻を沈めた。なのです主義人民共和国は戦艦を各方面へ動かし、白波の戦艦・巡洋艦と軍港を同時に狙った。両軍の損傷が重なるなか、白波は新造戦艦を戦列に加えた。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-shandor-wide.jpg" alt="シャンドール沖の海図"><figcaption>シャンドール沖。沈んだ戦艦の残骸は（59,18）にはまだ無く、古い残骸が（60,19）と（61,17）に残る。</figcaption></figure>
+<p>なのです主義人民共和国の戦艦は（59,15）と（61,14）から白波戦艦（60,17）へ撃ち、同艦に二発が命中。耐久は五から三へ下がった。別の白波戦艦（61,19）も二発を受け、六から四へ。巡洋艦（60,20）は戦艦の砲弾で耐久三から二となった。砲列は白波艦を一隻ずつ狙い、港外の戦列を弱めようとしたが、三隻とも沈没を免れた。</p>
+<p>なのです主義人民共和国の戦艦（62,13）は白波軍港（61,16）へ砲撃し、損傷二を与えた。期末の耐久は八で前期と同じ。修理によって砲撃分が埋め戻された形だ。駆逐艦（61,15）は（61,17）へ魚雷を発射し、港の守りと艦隊の両方に圧力をかけた。</p>
+<p>白波は（61,17）で戦艦を建造し、期末には新しい船体が（60,18）で確認された。耐久八の新造艦が加わり、白波の艦船数は十一隻から十二隻へ増加。戦場では四戦艦が（59,17）へ一斉射撃を集中した。射撃記録の狙点は（59,17）だが、損傷記録は隣の（59,18）にいたなのです主義人民共和国戦艦へ付いた。巡洋艦の砲弾が先に船体を削り、続く戦艦の砲弾が残る耐久を奪った。乗員一万七千三百人が失われ、戦艦は沈没した。</p>
+<p>なのです主義人民共和国の期末戦艦は（62,12）（62,13）が耐久八、（60,15）が五、（58,18）が三、（60,14）が二。駆逐艦は（58,14）に残る。戦艦は十九隻から十五隻へ減ったが、今期の沈没として確認されたのは（59,18）の戦艦と商船（67,12）の二隻。数の差と沈没記録を分けて読む必要がある。白波の損害は一万七千六百人、なのです主義人民共和国は一万五千九百人。累計損害は二十一万三千八百人、十五万二千七百人に達した。停戦打診が続くなか、戦闘はなお止まっていない。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">期末の耐久</div>
+<table class="data"><caption>戦列に残った艦と沈没</caption><tbody><tr><td>なのです主義人民共和国戦艦（59,18）</td><td>沈没。乗員17,300人。白波の集中砲火</td></tr><tr><td>なのです主義人民共和国商船（67,12）</td><td>白波駆逐艦の魚雷で沈没。乗員25,000人</td></tr><tr><td>白波戦艦（60,17）</td><td>耐久5→3。二発被弾</td></tr><tr><td>白波戦艦（61,19）</td><td>耐久6→4。二発被弾</td></tr><tr><td>白波巡洋艦（60,20）</td><td>耐久3→2</td></tr><tr><td>白波新造戦艦</td><td>（60,18）に耐久8で加わる</td></tr></tbody></table>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>船台</h4><img src="../images/241-夕刊/180-ad-shipyard.jpg" alt="船台"><p>冬の船台に、乾いた材を置く。</p><p class="price">一山</p></div></div>
+</section>
+
+<section class="page" id="p3">
+<h2 class="page-name"><span class="tag">3面</span>海戦詳報　青海沖</h2>
+<h2 class="v-headline">セルミアに艦砲　青海の巡洋艦も被弾</h2>
+<p class="v-sub">戦艦は八から七　停戦をなのです主義人民共和国へ打診</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">【青海沖】なのです主義人民共和国、シンジケート連邦、青海共和国の艦隊が、青海沿岸の軍港と航路をめぐって砲撃した。なのです主義人民共和国の戦艦（49,56）は敵艦の砲弾を受け、耐久八から七へ低下。乗員千人が死亡した。シンジケート連邦の戦艦も（53,56）から射撃し、青海の巡洋艦は別の砲列へ反撃した。海上で沈没艦は出なかったが、複数の艦が損傷を抱えて次期を迎える。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-qinghai-wide.jpg" alt="青海沖の海図"><figcaption>青海沖。なのです主義人民共和国の戦艦は（48,56）と（49,56）に、いずれも耐久七。</figcaption></figure>
+<p>なのです主義人民共和国の戦艦（49,56）は一発を受け、耐久八から七へ。シンジケート連邦の戦艦（53,56）は（51,56）を狙い、青海の巡洋艦（53,55）は同じ海域へ砲撃を返した。記録された被害では青海巡洋艦に損傷が重なり、耐久は七から四まで低下。乗員五百人、九百人の死者も出た。別の青海巡洋艦も耐久六から五へ落ち、期末は各艦が近い海面に残る。青海は海岸砲台と軍港を支えに、首都を失った後の沿岸を守ろうとしている。</p>
+<p>青海の巡洋艦は（53,55）から（51,56）へ砲撃を行い、戦艦・巡洋艦双方の応射を受けた。期末の海図では、損傷の大きい艦が（54,55）で耐久三、もう一隻が（53,54）で耐久五。なのです主義人民共和国の戦艦は（48,56）から（50,53）へ、戦艦（50,56）と巡洋艦（51,56）はシンジケート連邦戦艦のいる（53,56）へ撃った。軍港（52,54）も損傷一。青海の艦隊は港を背にして反撃を続ける。</p>
+<p>陸上では青海軍と泰平天国軍、なのです主義人民共和国軍が同じ丘陵線を取り合った。青海第4方面軍装甲兵は泰平第26軍山岳兵に消滅させられ、第6方面軍装甲兵も泰平砲兵・山岳兵の攻撃で大きく損耗。なのです主義人民共和国軍も青海の装甲兵と歩兵に応戦し、複数部隊に死傷者を出した。今期損害は青海一万三百人、なのです主義人民共和国七千三百人。人口は六万九千人から六万七千五百人、領土は二十七から二十三区画へ縮小した。旧首都（46,50）を含む平地三か所がなのです主義人民共和国領となり、青海はヴァルセナを拠点に戦線を立て直す。青海は同国へ停戦を打診したが、砲火は続く。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">陸上の死者</div>
+<p>陸上・市街の被害 セルミア（49,51）で死者300人、町（51,52）で500人。青海第4方面軍装甲兵は泰平第26軍山岳兵との戦闘で消滅した。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>漁の網</h4><img src="../images/241-夕刊/121-ad-net.jpg" alt="網"><p>冬の網を、干す杭にかける。</p><p class="price">一反</p></div></div>
+</section>
+
+<section class="page" id="p4">
+<h2 class="page-name"><span class="tag">4面</span>胡椒・黒潮</h2>
+<h2 class="v-headline">胡椒軍港陥落　海底都市で死者千四百人</h2>
+<p class="v-sub">黒潮の巡洋艦は耐久二　艦船は三から二</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">【胡椒】オリョルッル王国の戦艦三隻が胡椒帝国沿岸へ進み、商船（50,32）と軍港（51,30）周辺を射程に収めた。二隻は商船へ砲撃し、三発中二発が命中したが、耐久二の船体は期末も浮いている。別の一隻は（51,26）へ砲撃。軍港には損傷一を与えた後、占領部隊が上陸し、港の旗がオリョルッル王国のものに替わった。胡椒は領土を一つ失い、港の荷役と沿岸補給を組み直すことになった。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-pepper-wide.jpg" alt="胡椒の港の海図"><figcaption>胡椒の港。軍港（51,30）はオリョルッル王国領。商船は（50,32）に残る。</figcaption></figure>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-undersea-hit.jpg" alt="海底都市の区画の中"><figcaption>黒潮の海底都市。人は区画の中にいる。死者は千四百人。</figcaption></figure>
+<p>カペレナ王国の艦砲は黒潮自治国の海底都市へ八発。人口表示が変わらなかった二発を除き、残る六発で百人、百人、百人、三百人、四百人、四百人が死亡し、死者は計千四百人に達した。被弾は沿岸の複数区画に及び、人口の大きい区画では一度の命中で三百人から四百人単位の犠牲が出た。居住区の復旧と避難先の確保が迫られる。</p>
+<p>カペレナの戦艦（13,8）は黒潮の巡洋艦（15,6）を砲撃し、耐久を三から二へ削った。黒潮駆逐艦（14,8）は（13,8）へ魚雷を放ち、カペレナ戦艦も五から四へ損傷。軍港（10,12）は三度被弾し、（11,9）も損傷九を受けた。期末、黒潮の艦船数は三隻から二隻へ減り、海底都市への砲撃が続いた沿岸には戦力の空白ができた。黒潮はカペレナ王国へ停戦を打診したまま。今期損害はカペレナ九百人、黒潮六百人、黒潮の人口表示も六千九百人から五千七百人へ下がった。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-kuroshio-wide.jpg" alt="黒潮沿岸の海図"><figcaption>黒潮沿岸。期末の海図に黒潮の軍艦はいない。</figcaption></figure>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">海底都市</div>
+<p>八発の砲撃で死者1,400人。軍港二か所も損傷。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>渡し</h4><img src="../images/241-夕刊/180-ad-ferry.jpg" alt="渡し"><p>対岸まで、朝の便がある。</p><p class="price">往復</p></div></div>
+</section>
+
+<section class="page" id="p5">
+<h2 class="page-name"><span class="tag">5面</span>宣戦控えと陸上</h2>
+<h2 class="v-headline">泰平、白波へ宣戦　オリョルッル王国は黄砂へ</h2>
+<p class="v-sub">開戦は第246期　スルガは兵站を失い停戦を打診</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">泰平天国は白波王国へ、オリョルッル王国は黄砂同盟へ宣戦し、いずれも開戦期を第246期とした。両国は五期後の開戦へ向け、艦艇・兵站・部隊配置を準備する。白波王国はなのです主義人民共和国との戦闘で艦船を損傷した直後に新たな相手を迎えることになり、黄砂同盟はオリョルッル王国の宣戦を受けて沿岸と陸境の警戒を強める局面に入った。</p>
+<p>スルガでは、オリョルッル王国軍が兵站（78,25）を占領し、守備にあたっていた予備兵千人が投降した。食料・弾薬を前線へ配る結節点を失い、首都メルノアと各部隊をつなぐ輸送は迂回を強いられる。スルガはオリョルッル王国へ停戦を打診したが、戦闘は継続。今期の損害はスルガ三千二百人、オリョルッル王国二百人で、人口は七万七千人から五万九千人に減った。黄砂同盟へ渡った一万四千人の移住も人口差に含まれ、領土十六区画と首都は保持している。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-suruga-wide.jpg" alt="スルガ沿岸の地形"><figcaption>スルガ。兵站を失い、首都メルノアは残る。</figcaption></figure>
+<p>テキスタン共和国の軍港（32,10）は泰平天国に占領され、港に預けていた木材十九、石材十四、鉱石二十九、石油十二、燃料七、工業品十一を徴発された。荷を失った港は造船・修理の拠点としても使えず、テキスタンの領土は三区画から二へ後退。泰平天国の巡洋艦は大都市（46,24）を砲撃し、別の巡洋艦が駆逐艦（37,22）を撃って耐久を二から一へ下げた。今期の損害は泰平五百人、テキスタン千三百人。テキスタンは造船を進め、艦船を四隻から五隻へ増やした。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-tekistan-wide.jpg" alt="テキスタン周辺"><figcaption>テキスタン。軍港（32,10）は泰平領。</figcaption></figure>
+<p>シンジケート連邦となのです主義人民共和国の戦線では、今期の損害は連邦八百人、なのです主義人民共和国二千人。連邦巡洋艦は（16,6）から（18,6）へ砲撃し、連邦第3軍山岳兵もなのです主義人民共和国第4軍砲兵を攻撃した。藍岬共和国連邦とカペレナ王国の戦闘も続き、今期損害はカペレナ二千七百人、藍岬五千六百人。中立の軍港（65,9）は泰平天国領、中立の山（74,23）はあろあろ国領となり、開戦前の配置変更も進んだ。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">第246期に開戦</div>
+<p>第246期に開戦 泰平天国→白波王国、オリョルッル王国→黄砂同盟。スルガ兵站（78,25）は陥落、予備兵1,000人が投降。テキスタン軍港は泰平領となり、備蓄六品目が徴発された。</p>
+</div><div class="box"><div class="column-title">投降</div>
+<p>スルガの兵站で予備兵1,000人。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>材木</h4><img src="../images/241-夕刊/121-ad-timber.jpg" alt="材木"><p>冬の小屋に、乾いた板を積む。</p><p class="price">一束</p></div></div>
+</section>
+
+<section class="page" id="p6">
+<h2 class="page-name"><span class="tag">6面</span>声明</h2>
+<h1>魔帝鈴木、友邦の参戦を歓迎</h1>
+<p class="v-sub">泰平が白波へ宣戦　「白波は孤立する」　開戦は第246期</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">【ポートプラズマー】魔帝鈴木は第241期、魔王軍本部のあるポートプラズマーで記者会見し、泰平天国が白波王国へ宣戦したことについて声明を出した。開戦は第246期である。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-suzuki-taihei.jpg" alt="壇上で声明を読む魔帝鈴木"><figcaption>ポートプラズマーで、泰平天国の対白波宣戦について声明を出す魔帝鈴木。</figcaption></figure>
+<p>鈴木はまず、友邦泰平天国の決断をたたえた。「白波との戦いで苦難を味わう魔王軍に、友邦が手を差し伸べてくれた。泰平天国の宣戦は、正義にかなった参戦である」と述べた。続けて、「第246期の開戦をもって、白波は孤立する。シャンドール沖で失った艦の仇は、必ず取る」と語った。</p>
+<p>戦艦の沈没と商船の喪失については、「痛みはある。だが友邦が立つ以上、白波を打倒する道は開けた」と述べ、「第246期より、友邦とともに白波を海からも陸からも追い詰めたい」と結んだ。陸上については、「念を入れ、豪魔軍師田中の派遣を再度検討する」とも語った。</p>
+<p>会見の後半、記者から白波打倒は確実になるとみてよいかと問われると、鈴木は「友邦の参戦は、白波打倒の確かな一歩である」と答え、詳細には触れなかった。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">声明の骨子</div>
+<p>泰平の対白波宣戦を歓迎。開戦は第246期。白波は孤立する、と述べた。陸上では田中の派遣を再度検討する、とも語った。</p>
+</div><div class="box"><div class="column-title">宣戦</div>
+<p>泰平天国→白波王国。開戦は第246期。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>コンパス</h4><img src="../images/241-夕刊/183-ad-compass.jpg" alt="コンパス"><p>海図の隅に、針を置く。</p><p class="price">一個</p></div></div>
+</section>
+
+<section class="page" id="p7">
+<h2 class="page-name"><span class="tag">7面</span>火災</h2>
+<h2 class="v-headline">火災十八件、死者七万千七百人</h2>
+<p class="v-sub">なのです主義人民共和国は二万四千九百人　前期は二十四件、九万四百人</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">第241期の火災は十八件、死者七万千七百人。なのです主義人民共和国では六件で二万四千九百人、チェス＝シロバキア共和国では四件で一万四千六百人が死亡した。狐っ娘の尻尾教団では二都市で計一万一千八百人、泰平天国三件で一万一千百人、オリョルッル王国三件で九千三百人。冬の暖房火災は都市だけでなく町にも広がり、焼失した家屋の数だけ避難先や食器、寝具の手当ても要る。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-fire-street.jpg" alt="火事のあと桶を持つ住民"><figcaption>火災は十八件。死者は七万千七百人。</figcaption></figure>
+<p>火災とは別に、いのらがカペレナ王国の町（17,12）を踏み荒らした。レッドいのらは中立荒地（16,62）と泰平天国の町（35,12）を通り、同国ミサイル基地（35,11）付近で肉体の衰えが見られた。通過地点では建物や道路の点検が始まり、見張りは次の進路を警戒した。火災と怪獣の被害は発生地も対処も異なるが、復旧要員と資材を同時に求める災厄となった。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">火災</div>
+<table class="data"><caption>火災死者の多い国</caption><tbody><tr><td>なのです主義人民共和国</td><td>6件・24,900人。都市・町に分散</td></tr><tr><td>チェス＝シロバキア共和国</td><td>4件・14,600人</td></tr><tr><td>狐っ娘の尻尾教団</td><td>2件・11,800人。都市二か所</td></tr><tr><td>泰平天国</td><td>3件・11,100人</td></tr><tr><td>オリョルッル王国</td><td>3件・9,300人</td></tr><tr><td>合計</td><td>18件・71,700人</td></tr></tbody></table>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>灯</h4><img src="../images/241-夕刊/121-ad-lamp.jpg" alt="灯"><p>夜道に、油の灯を一つ。</p><p class="price">一基</p></div></div>
+</section>
+
+<section class="page" id="p8">
+<h2 class="page-name"><span class="tag">8面</span>市況</h2>
+<h2 class="v-headline">燃料、八・〇一に上がる</h2>
+<p class="v-sub">石油は三・二四　工業製品は十・五五のまま</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">燃料は艦船、漁船、荷車の輸送費に重なるため、値上がりは港から内陸へ届く品の価格に波及しやすい。石油が下がっても、燃料の精製・運搬が滞れば船賃は下がらない。工業製品と弾薬が横ばいの今期、交易額上位の三国は輸送と生産を動かし、他国は必要量を見極めて買い付ける局面にある。</p>
+<table class="data"><caption>価格の動きと調達への影響</caption><tbody><tr><td>燃料</td><td>7.95→8.01。今期上昇</td></tr><tr><td>石油</td><td>3.60→3.24。今期下落</td></tr><tr><td>工業製品・弾薬</td><td>10.55、8.60で横ばい</td></tr><tr><td>鋼材・鉱石</td><td>7.15、2.40で横ばい</td></tr><tr><td>石材・木材</td><td>2.80、2.73で横ばい</td></tr><tr><td>調達上の焦点</td><td>燃料高と採掘設備の落盤が輸送費を押し上げる</td></tr></tbody></table>
+<p>競売は十二件。鉱山・油田では（16,83）（46,11）（45,10）が段階を一つずつ落とし、（26,30）も三から二へ後退した。蓄積はいずれもゼロだったため、今期に失われた在庫はないが、採掘能力の低下は今後の鉱石・石油の供給を細らせる。燃料高と坑道の損耗が重なるなか、産地の復旧費用と遠隔地からの輸送費を合わせて見積もる必要がある。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">交易の上位</div>
+<p>あろあろ 103,093。なのです主義人民共和国 89,974。狐っ娘の尻尾教団 80,348。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>坑木</h4><img src="../images/241-夕刊/183-ad-mine.jpg" alt="坑木"><p>坑の口に、同じ長さの木を。</p><p class="price">十本</p></div></div>
+</section>
+
+<section class="page" id="p9">
+<h2 class="page-name"><span class="tag">9面</span>国特集</h2>
+<h2 class="v-headline">藍岬、塩と藍の冬</h2>
+<p class="v-sub">首都シネモルスク　人口五万四千七百人　カペレナと交戦中</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">藍岬共和国連邦の首都シネモルスクでは、冬も藍を干し、塩を樽に詰める。人口五万四千七百人、領土十三区画、艦船はない。カペレナ王国との交戦が続き、沿岸港の船足は鈍った。染めに使う藍は畑から市へ、塩は港から工房へ運ぶ。どちらかが途切れれば布は仕上がらず、塩魚の保存にも支障が出る。戦線から離れた染屋通りも、海上輸送の乱れを受けている。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-aimisaki-dye.jpg" alt="藍を干す通り"><figcaption>シネモルスクの染屋通り。冬の藍は、風のある日に裏返す。</figcaption></figure>
+<p>染屋の女将・藍原は、一度で濃く染めない。客が今日中の仕上げを求めても、裏まで乾くのを待たせる。藍を薄く重ねると、塩魚の油を拭っても色が残るという。作業場には染め桶が並び、職人は布を引き上げるたびに水を切り、端の色むらを確かめる。厚く塗って見せかけるのではなく、乾燥と重ね染めに日数をかけるのがこの通りの腕の見せどころだ。</p>
+<p>崖下の舟は昼に塩を積んで戻る。塩は魚を保存するだけでなく、藍の色を布へ定着させる工程にも使う。冬の港では荷役人が樽の数を確かめ、染屋は受け取った塩の量に合わせてその日の釜を決める。今期、沿岸ではカペレナ王国の艦砲が続き、染屋通りは店を閉める時刻を早めた。藍原は、仕事を止めれば布も職人の手も冷えると、朝の仕込みを続けている。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-aimisaki-harbor.jpg" alt="岬の小さな港"><figcaption>藍岬の港。塩の樽と、干し終えた布が並ぶ。</figcaption></figure>
+<p>夕餉には塩魚と藍豆の麦粥。藍原は豆を長く煮ると色が落ちると、火を弱めて鍋を見守る。仕事を終えた職人は、染め場の帳面に布の幅と藍の回数を記し、翌日の乾燥場所を決める。海の荷が予定どおり届くかは分からないため、塩を節約する日も出てきた。藍岬の冬は、前線の砲声と工房の手仕事が同じ港の物流に結ばれている。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">藍岬</div>
+<p>藍岬共和国連邦 首都シネモルスク（80,22）。人口54,700人。領土13。艦船0。カペレナ王国と交戦中。染屋の女将は藍原。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>藍</h4><img src="../images/241-夕刊/121-ad-indigo.jpg" alt="藍"><p>冬の布に、薄い藍を重ねる。</p><p class="price">一反</p></div></div>
+</section>
+
+<section class="page" id="p10">
+<h2 class="page-name"><span class="tag">10面</span>文化</h2>
+<h2 class="v-headline">狐っ娘、冬の市</h2>
+<p class="v-sub">首都の市　羊毛と乾いた実　冬市と荷役の工夫</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">狐っ娘の尻尾教団では、冬の市が週に一度開く。羊毛、木の実、乾燥果実を持ち寄る市は、寒い季節の食料と衣類を交換する場でもある。人口六十六万七千七百人、領土百七十区画、艦船七隻。各地から市へ集まる荷車は朝の鐘で順番に門を入り、倉庫番は湿気に弱い品と毛織物を離して並べる。</p>
+<p>市の荷役を仕切る尾根は、羊毛の束を数え、乾いた実の袋を別の列に置く。客が一つの籠に混ぜてほしいと言うと、湿気が毛に移ると説明して分けて渡した。冬市では、品の見た目だけでなく、乾き具合や重さを確かめる客が多い。遠方の町から来た商人は、次の市まで持つ保存食を選び、職人は春先に使う毛糸を仕入れている。</p>
+<p>勝ち組には焼き栗と毛糸の手袋が贈られ、子どもは競技後に荷札の読み方を教わる。尾根は「倉を間違えず、俵を傷めず運ぶのが荷役の腕」と話す。冬俵運びは遊びでありながら、若い働き手が町の倉や市の決まりを覚える機会にもなっている。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">狐っ娘の尻尾教団</div>
+<p>狐っ娘の尻尾教団 人口667,700人。領土170区画、艦船7隻。冬市は週一回。荷役をまとめる尾根が、保存食と羊毛の扱いを指揮する。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>織り</h4><img src="../images/241-夕刊/180-ad-loom.jpg" alt="織り"><p>冬の糸を、機にかける。</p><p class="price">一反</p></div></div>
+</section>
+
+<section class="page" id="p11">
+<h2 class="page-name"><span class="tag">11面</span>気象</h2>
+<h2 class="v-headline">雪は減り、曇りは増える</h2>
+<p class="v-sub">晴れ二千六十九、曇り四千八百三十　第242期の見通しは雪が西へ一、南へ一</p>
+<div class="grid"><div class="cell span-12 story">
+<p class="lead noindent">第241期は晴れ二千六十九、曇り四千八百三十、雨千百五十七、雪四十二、雷二。前期に比べ曇りは十九区画増え、雨は二、雪は二十、雷は一減った。晴れの区画数は変わらず、全体として雨雪の範囲が縮小した。冬の沿岸では、積み荷を濡らす雨や視界を奪う雪が減った一方、曇天が続く海域で船の見張りと入港時刻に注意が要る。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-weather.png" alt="第241期の天気図"><figcaption>世界の天候　第241期。晴れ2,069、曇り4,830、雨1,157、雪42、雷2。</figcaption></figure>
+<p>港務所は曇天が続く海域で灯台の点検を増やし、沖から戻る船の入港順を決める。雪域が近づく山道では荷車の通行が遅れ、峠の宿場は薪と乾物を早めに蓄える。天候の数字は世界全体の分布を示すが、荷主や漁師にとっては自分の航路と集落の変化が切実だ。予報の移動先を地図に重ね、次の荷をどの港で受けるか決める必要がある。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-weather-forecast.png" alt="第242期の天気の見通し"><figcaption>第242期の天気予報。雪域は西へ1、南へ1。</figcaption></figure>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-sea.png" alt="海流"><figcaption>海流図を手がかりに、港では潮待ちと帰港の時刻を調整している。</figcaption></figure>
+</div></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>油</h4><img src="../images/241-夕刊/181-ad-oil.jpg" alt="油"><p>灯の油を、冬の分だけ。</p><p class="price">一缶</p></div></div>
+</section>
+
+<section class="page" id="p12">
+<h2 class="page-name"><span class="tag">12面</span>入門</h2>
+<h2 class="v-headline">入門第89回　宣戦と開戦のあいだ</h2>
+<p class="v-sub">宣戦を出しても、戦いは決められた期から始まる</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">宣戦布告の期と開戦期が異なる仕組みでは、宣戦後の準備期間も戦略の一部となる。今期、泰平天国は白波王国へ、オリョルッル王国は黄砂同盟へ宣戦した。両戦線の開戦は第246期で、五期の猶予がある。宣戦を受けた側は、その間に部隊を国境へ寄せ、艦隊の航路や港の備蓄を整えられる。宣言した側にも、補給線を引き直す時間が必要だ。</p>
+<p>今期、泰平天国は白波王国へ、オリョルッル王国は黄砂同盟へ宣戦した。どちらも開戦は第246期である。それまでの週は、宣戦を出した側と受けた側のあいだに、新たな戦争の損害は乗らない。すでに別の相手と戦っている国では、今ある前線と、これから始まる前線が並ぶ。</p>
+<p>外交文書に記された開戦期は、宣戦後の待機期間を示す。部隊をまとめる側は移動先と補給量を決め、受ける側は敵が選ぶ戦場を読み、港や国境の弱点を塞ぐ。猶予を攻撃準備に使うか、防衛線の構築に使うかで、開戦初日の損害は大きく変わる。今期の二つの予告は、別の戦争を抱える国にも兵力の振り分けを迫っている。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">今期の例</div>
+<p>第246期開戦予定 泰平天国→白波王国。オリョルッル王国→黄砂同盟。今期の停戦打診は戦闘停止に至らず。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>倉</h4><img src="../images/241-夕刊/180-ad-granary.jpg" alt="倉"><p>冬の麦を、乾いた倉へ。</p><p class="price">一俵</p></div></div>
+</section>
+
+<section class="page" id="p13">
+<h2 class="page-name"><span class="tag">13面</span>進水</h2>
+<h2 class="v-headline">戦艦三隻、巡洋艦一隻</h2>
+<p class="v-sub">なのです主義人民共和国、白波王国、オリョルッル王国が戦艦　泰平天国は巡洋艦</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">第241期の建造は戦艦三隻と巡洋艦一隻。なのです主義人民共和国は（61,14）、白波王国は（61,17）、オリョルッル王国は（30,1）で戦艦を建造し、泰平天国は（54,17）で巡洋艦を進水させた。白波の新造戦艦は（60,18）に現れ、艦隊は損傷艦の修理と新艦の配備を並行して進めている。</p>
+<table class="data"><caption>造船と確認された損失</caption><tbody><tr><td>戦艦の建造</td><td>なのです主義人民共和国（61,14）、白波王国（61,17）、オリョルッル王国（30,1）</td></tr><tr><td>巡洋艦の建造</td><td>泰平天国（54,17）</td></tr><tr><td>沈没確認</td><td>なのです主義人民共和国戦艦（59,18）と商船（67,12）</td></tr><tr><td>乗員の損失</td><td>戦艦17,300人、商船25,000人</td></tr><tr><td>白波王国</td><td>艦船11→12。新造戦艦が加わる</td></tr></tbody></table>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">建造</div>
+<p>新造艦は沈没艦の穴を埋めるだけではない。白波王国は戦艦を一隻増やしながら、残る戦艦の損傷を抱えて第246期の泰平戦にも備える。なのです主義人民共和国は戦艦を新造した一方、今期に一隻と商船を失った。建造数と喪失数を並べると、造船所を稼働させても、乗員の招集と損傷艦の修理が追いつかなければ、艦隊の余力は増えない。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>秤</h4><img src="../images/241-夕刊/121-ad-scale.jpg" alt="秤"><p>荷の目方を、港で量る。</p><p class="price">一台</p></div></div>
+</section>
+
+<section class="page" id="p14">
+<h2 class="page-name"><span class="tag">14面</span>社会</h2>
+<h2 class="v-headline">スルガから黄砂へ、一万四千人</h2>
+<p class="v-sub">チェスからオラニウムへ七千五百人　どちらも仕事を求めて</p>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">スルガから黄砂同盟へ、仕事を求める一万四千人が移住し、黄砂同盟は受け入れた。チェス＝シロバキア共和国からオラニウム連邦へは七千五百人が渡り、こちらも受け入れが決まった。二つの移住は戦闘で移動した兵ではなく、生活と仕事を求めた住民の移動として各港で記録された。受け入れ側では宿の確保と雇用先の紹介が始まり、送り出した地域では家族や職場に残った人々が別れを受け止めている。</p>
+<figure class="photo"><img class="archive-photo" src="../images/241-夕刊/241-oran-arrival.jpg" alt="港に下りる一行"><figcaption>仕事を求めて港に下りる一行。今期はスルガとチェスから。</figcaption></figure>
+<p>スルガの人口は七万七千人から五万九千人へ減った。一万四千人が黄砂同盟へ移ったほか、兵站（78,25）の陥落と陸戦の損害も同じ期に重なった。人口差を移住だけで説明できず、前線で失った人員と居住地の変化も影響している。黄砂同盟の人口は十四万百人から十五万四千四百人へ増え、到着者の受け入れ先を広げた。チェス＝シロバキア共和国発の七千五百人もオラニウム連邦で新しい住まいを探す。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">着いた人</div>
+<p>移住者 黄砂同盟へ14,000人（スルガから）、オラニウム連邦へ7,500人（チェス＝シロバキア共和国から）。両国とも受け入れ。仕事と住居の紹介が始まった。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>トランク</h4><img src="../images/241-夕刊/183-ad-trunk.jpg" alt="トランク"><p>島を渡る週に、衣類を一箱へ。</p><p class="price">一台</p></div></div>
+</section>
+
+<section class="page" id="p15">
+<h2 class="page-name"><span class="tag">15面</span>短信</h2>
+<h2 class="v-headline">あろあろ、中立の山を領有</h2>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">あろあろ国は中立の山（74,23）を占領し、領土を百九十区画から百九十一へ広げた。山地の道を押さえれば、周辺の往来を見張りやすくなり、内陸部の境界線も変わる。占領地には測量隊が入り、峠道の幅と水場を調べる。</p>
+<figure class="photo"><img class="battle" src="../images/241-夕刊/241-syndicate-wide.jpg" alt="連邦周辺"><figcaption>シンジケート連邦の港の周辺。</figcaption></figure>
+<p>青海共和国は整地（49,50）を実施し、なのです主義人民共和国へ停戦を打診した。旧首都近くの道路をならし、部隊の移動と物資搬入を急ぐ一方、沿岸では艦砲を受けた町の復旧が続く。停戦の返答がない間も軍は配置を解けず、復興用の資材と防衛用の資材が同じ輸送路を取り合う。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">短信</div>
+<p>中立地の移動 山（74,23）はあろあろ国領、軍港（65,9）は泰平天国領。スルガの工場（77,26）はオリョルッル王国領に建設。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>宿</h4><img src="../images/241-夕刊/121-ad-inn.jpg" alt="宿"><p>雪の夜に、一泊の床がある。</p><p class="price">一泊</p></div></div>
+</section>
+
+<section class="page" id="p16">
+<h2 class="page-name"><span class="tag">16面</span>編集後記</h2>
+<h2 class="v-headline">戦艦が沈み、軍港が移る</h2>
+<div class="grid"><div class="cell span-8 story">
+<p class="lead noindent">シャンドール沖では、なのです主義人民共和国の戦艦が白波艦隊の集中砲火を浴び、乗員一万七千三百人とともに沈んだ。狙点と沈没位置には一マスのずれが残り、砲撃記録と期末の艦影を照合すると、四隻の戦艦が砲火を重ねた経過が浮かぶ。白波も戦艦二隻と巡洋艦に損傷を受けたが、新造艦を戦列へ加えた。戦果の差は沈没数だけでなく、次の期にどれだけ砲を向けられるかで測られる。</p>
+<p>泰平天国の対白波宣戦を受け、魔帝鈴木はポートプラズマーで友邦の参戦を歓迎する声明を出した（六面）。火災による七万千七百人の死者も、各地の町が抱える復旧の重さを増した。宣戦の控えと停戦の打診が同じ週に並ぶなか、次号は第246期までの四週と、耐久二の戦艦を見る。</p>
+</div><aside class="cell span-4"><div class="box"><div class="column-title">今期の一面</div>
+<p>戦艦沈没。商船沈没。胡椒軍港陥落。セルミアに艦砲。</p>
+</div></aside></div>
+<div class="ad-row"><div class="ad"><span class="ad-label">広告</span><h4>夜の読書</h4><img src="../images/241-夕刊/183-ad-reading.jpg" alt="読書"><p>灯の下で、翌日の紙を待つ。</p><p class="price">社の近所</p></div></div>
+</section>
+
+</div>
+</body>
+</html>
+
